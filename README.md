@@ -2,6 +2,40 @@
 
 An end-to-end analytics portfolio project using **24,386,900 synthetic card transactions** and **2,000 synthetic customer profiles**. Source CSVs land in Amazon S3, Snowflake reads them through external tables, dbt builds a tested star schema, and a six-page Power BI report explores fraud patterns and a transparent review score.
 
+
+## Tech stack
+
+<table>
+  <tr>
+    <td><strong>Data platform</strong><br />
+      <img alt="Amazon S3" src="https://img.shields.io/badge/Amazon_S3-569A31?style=for-the-badge&amp;logo=amazons3&amp;logoColor=white" />
+      <img alt="Snowflake" src="https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&amp;logo=snowflake&amp;logoColor=white" />
+    </td>
+    <td><strong>Transform &amp; test</strong><br />
+      <img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&amp;logo=dbt&amp;logoColor=white" />
+      <img alt="pytest" src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&amp;logo=pytest&amp;logoColor=white" />
+      <img alt="Ruff" src="https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&amp;logo=ruff&amp;logoColor=black" />
+    </td>
+    <td><strong>Orchestration</strong><br />
+      <img alt="Apache Airflow" src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&amp;logo=apacheairflow&amp;logoColor=white" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>BI &amp; reporting</strong><br />
+      <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&amp;logo=powerbi&amp;logoColor=black" />
+    </td>
+    <td><strong>Runtime &amp; CI</strong><br />
+      <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" />
+      <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" />
+      <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" />
+    </td>
+    <td><strong>Earlier iteration</strong><br />
+      <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" />
+      <img alt="Tableau" src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&amp;logo=tableau&amp;logoColor=white" />
+    </td>
+  </tr>
+</table>
+
 ```text
 Kaggle synthetic CSVs → Amazon S3 → Snowflake external tables
                                      ↓
