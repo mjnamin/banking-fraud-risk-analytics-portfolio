@@ -2,7 +2,6 @@
 
 An end-to-end analytics portfolio project using **24,386,900 synthetic card transactions** and **2,000 synthetic customer profiles**. Source CSVs land in Amazon S3, Snowflake reads them through external tables, dbt builds a tested star schema, and a six-page Power BI report explores fraud patterns and a transparent review score.
 
-
 ## Tech stack
 
 <table>
