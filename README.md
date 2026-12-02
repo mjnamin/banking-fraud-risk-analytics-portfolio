@@ -50,7 +50,7 @@ The high-risk tier's observed fraud rate is about **31.9×** the low-risk tier's
 
 ## Data pipeline and reproducibility
 
-The [source dataset](https://www.kaggle.com/datasets/ealtman2019/credit-card-transactions/data) is hosted on Kaggle. Dataset files are not included in this repository; review the source license and terms before downloading or reusing them. The source bucket name is replaced with a placeholder in the public manifest and policy template.
+The transaction and user-profile data are identified in the project manifest as the **IBM Credit Card Transactions** dataset. The source files were obtained from Kaggle's [Credit Card Transactions dataset](https://www.kaggle.com/datasets/ealtman2019/credit-card-transactions), published by Erik Altman and collaborators. This project presents the data as a synthetic portfolio demonstration. Source CSVs are not included; consult the Kaggle listing for its current attribution and reuse terms before downloading or redistributing the data. The source bucket name is replaced with a placeholder in the public manifest and policy template.
 
 Snowflake's `RAW.TRANSACTIONS_EXTERNAL` and `RAW.USERS_EXTERNAL` read the S3 objects directly. The [dbt project](dbt_project/README.md) handles typing and cleaning in staging, enriches transactions, and builds `FCT_TRANSACTIONS`, `DIM_DATE`, `DIM_TIME`, `DIM_CHANNEL`, `DIM_MERCHANT`, `DIM_USER`, and aggregate marts. The first full build passed 8 models and 39 tests. Before the native raw/clean bridge tables were removed, row-level parity matched all 24,386,900 transactions and 2,000 users with zero mismatches. The S3 files, stage, external tables, and `DATA_QUALITY_CHECKS` remain in place.
 
