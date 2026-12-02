@@ -1,0 +1,14 @@
+banking_fraud_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: externalbrowser
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'BANKING_INGEST_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'BANKING_ANALYTICS') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'ANALYTICS') }}"
+      threads: 2
+      client_session_keep_alive: false

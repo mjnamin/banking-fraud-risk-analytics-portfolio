@@ -1,0 +1,74 @@
+version: 2
+
+sources:
+  - name: banking_analytics
+    description: >-
+      Raw source CSVs exposed through Snowflake external tables over the S3
+      landing zone. All typing, cleaning, and derived attributes are handled in
+      dbt staging models.
+    database: BANKING_ANALYTICS
+    schema: RAW
+    tables:
+      - name: transactions_external
+        description: Transaction source CSV with raw string values and file metadata.
+      - name: users_external
+        description: Customer profile source CSV; identifying fields are not selected into dbt models.
+
+models:
+  - name: stg_transactions
+    description: >-
+      Typed and standardized transactions read directly from the S3-backed external table.
+      Missing source values and failed numeric/date parses are exposed as separate flags.
+    columns:
+      - name: transaction_id
+        description: Source file row number, retained as the stable transaction key.
+        data_tests: [not_null, unique]
+      - name: user_id
+        data_tests: [not_null]
+      - name: amount
+        description: Transaction amount in USD. Negative values are preserved when present.
+      - name: amount_missing_flag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: amount_parse_failure_flag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: transaction_timestamp_parse_failure_flag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: is_fraud
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: transaction_channel
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [CHIP, SWIPE, ONLINE]
+      - name: error_flag
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: stg_users
+    description: De-identified and typed profile attributes with derived age, FICO, and debt-to-income bands.
+    columns:
+      - name: user_id
+        data_tests: [not_null, unique]
+      - name: fico_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Poor, Fair, Good, Very Good, Exceptional]
+              config:
+                severity: warn

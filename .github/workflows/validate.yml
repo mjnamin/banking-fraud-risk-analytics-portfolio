@@ -1,0 +1,39 @@
+name: Offline validation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            dbt_project/requirements.txt
+            ops/requirements-dev.txt
+      - name: Install validation tools
+        run: python -m pip install -r ops/requirements-dev.txt
+      - name: Lint orchestration helpers
+        run: ruff check ops
+      - name: Check Python formatting
+        run: ruff format --check ops
+      - name: Test orchestration helpers
+        run: python -m pytest ops/tests -q
+      - name: Parse dbt without connecting to Snowflake
+        env:
+          SNOWFLAKE_ACCOUNT: example.us-east-2
+          SNOWFLAKE_USER: ci-placeholder
+          SNOWFLAKE_ROLE: ci-placeholder
+          SNOWFLAKE_WAREHOUSE: ci-placeholder
+        run: |
+          mkdir -p "$RUNNER_TEMP/dbt-profile"
+          cp dbt_project/profiles.yml.example "$RUNNER_TEMP/dbt-profile/profiles.yml"
+          dbt parse --no-partial-parse --project-dir dbt_project --profiles-dir "$RUNNER_TEMP/dbt-profile"

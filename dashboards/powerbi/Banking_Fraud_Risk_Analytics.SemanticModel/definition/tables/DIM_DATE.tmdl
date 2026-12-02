@@ -1,0 +1,131 @@
+table DIM_DATE
+	lineageTag: 8767a099-32d5-4762-b332-f179341f1714
+
+	column DATE_KEY
+		dataType: double
+		sourceProviderType: decimal(8, 0)
+		lineageTag: 7f4183cb-ba28-4b02-ab93-2e060760c96f
+		summarizeBy: none
+		sourceColumn: DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 65dd8bbe-7350-4386-8b18-1169b95d0167
+		summarizeBy: none
+		sourceColumn: TRANSACTION_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CALENDAR_YEAR
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(4, 0)
+		lineageTag: 5b9d03c3-d54f-4d04-8b8c-040358c61933
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_QUARTER
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 11553356-0555-4025-89e4-00e3efa1c1ca
+		summarizeBy: none
+		sourceColumn: CALENDAR_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_MONTH
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 438e4d95-2e6f-4985-a065-d29178946e3a
+		summarizeBy: none
+		sourceColumn: CALENDAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 06f7666d-feda-4f11-8ced-ec6e069e0072
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY_OF_MONTH
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 98e3926d-beda-459a-8508-cab480c8beec
+		summarizeBy: none
+		sourceColumn: DAY_OF_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ISO_DAY_OF_WEEK
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: f7469075-fda5-4cc1-a38f-2f01a3272c52
+		summarizeBy: none
+		sourceColumn: ISO_DAY_OF_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9631da5b-2dfd-4b3a-81bf-b16be10b3881
+		summarizeBy: none
+		sourceColumn: DAY_NAME
+		sortByColumn: ISO_DAY_OF_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO_WEEK
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 8caeddbb-1cd7-43b7-9e38-69b78024a66f
+		summarizeBy: none
+		sourceColumn: ISO_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 1c672169-4ad3-4ec8-af35-7488fe4a8fd6
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+	partition DIM_DATE = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "DIM_DATE", Kind = "Table"]}[Data],
+				  #"Month start" = Table.AddColumn(#"Navigation 3", "MONTH_START", each Date.StartOfMonth(Date.From([TRANSACTION_DATE])), type date)
+				in
+				  #"Month start"
+
+	annotation PBI_ResultType = Table
+

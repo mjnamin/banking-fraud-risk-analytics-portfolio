@@ -1,0 +1,51 @@
+-- Merchant category labels are curated from Visa's public Merchant Data Standards Manual.
+-- Codes absent from this maintained list remain visible as explicitly unmapped values in DIM_MERCHANT.
+with mcc_values as (
+    select column1::number(4, 0) as mcc, column2::varchar as mcc_description, column3::varchar as mcc_category
+    from values
+        (4111, 'Local and Suburban Commuter Passenger Transportation', 'Transportation'),
+        (4511, 'Airlines', 'Travel'),
+        (4722, 'Travel Agencies and Tour Operators', 'Travel'),
+        (4829, 'Money Transfer', 'Financial Services'),
+        (5045, 'Computers, Peripherals, and Software', 'Electronics'),
+        (5094, 'Precious Stones and Metals, Watches, and Jewelry', 'Retail'),
+        (5122, 'Drugs, Drug Proprietors, and Druggists Sundries', 'Health'),
+        (5311, 'Department Stores', 'Retail'),
+        (5399, 'Miscellaneous General Merchandise', 'Retail'),
+        (5411, 'Grocery Stores and Supermarkets', 'Grocery'),
+        (5732, 'Electronics Stores', 'Electronics'),
+        (5734, 'Computer Software Stores', 'Electronics'),
+        (5812, 'Eating Places and Restaurants', 'Dining'),
+        (5814, 'Fast Food Restaurants', 'Dining'),
+        (5816, 'Digital Goods: Games', 'Digital Goods'),
+        (5817, 'Digital Goods: Applications', 'Digital Goods'),
+        (5818, 'Digital Goods: Large Digital Goods Merchant', 'Digital Goods'),
+        (5912, 'Drug Stores and Pharmacies', 'Health'),
+        (5932, 'Antique Shops', 'Retail'),
+        (5941, 'Sporting Goods Stores', 'Retail'),
+        (5944, 'Jewelry, Watch, Clock, and Silverware Stores', 'Retail'),
+        (5947, 'Gift, Card, Novelty, and Souvenir Shops', 'Retail'),
+        (5960, 'Direct Marketing: Insurance Services', 'Direct Marketing'),
+        (5962, 'Direct Marketing: Travel-Related Arrangements', 'Direct Marketing'),
+        (5964, 'Direct Marketing: Catalog Merchants', 'Direct Marketing'),
+        (5965, 'Direct Marketing: Combination Catalog and Retail Merchants', 'Direct Marketing'),
+        (5966, 'Direct Marketing: Outbound Telemarketing Merchants', 'Direct Marketing'),
+        (5967, 'Direct Marketing: Inbound Teleservices Merchants', 'Direct Marketing'),
+        (5968, 'Direct Marketing: Continuity and Subscription Merchants', 'Direct Marketing'),
+        (5969, 'Direct Marketing: Other Direct Marketers', 'Direct Marketing'),
+        (5993, 'Cigar Stores and Stands', 'Retail'),
+        (6010, 'Financial Institutions: Manual Cash Disbursements', 'Financial Services'),
+        (6011, 'Financial Institutions: Automated Cash Disbursements', 'Financial Services'),
+        (6012, 'Financial Institutions: Merchandise, Services, and Debt Repayment', 'Financial Services'),
+        (6051, 'Non-Financial Institutions: Foreign Currency and Other Financial Services', 'Financial Services'),
+        (7011, 'Lodging: Hotels, Motels, and Resorts', 'Travel'),
+        (7273, 'Dating Services', 'Personal Services'),
+        (7297, 'Massage Parlors', 'Personal Services'),
+        (7298, 'Health and Beauty Spas', 'Personal Services'),
+        (7399, 'Business Services: Not Elsewhere Classified', 'Business Services'),
+        (7512, 'Automobile Rental Agency', 'Transportation'),
+        (7994, 'Video Game Arcades', 'Entertainment'),
+        (7995, 'Betting, Including Lottery Tickets, Casino Gaming Chips, Off-Track Betting, and Wagers', 'Entertainment')
+)
+select mcc, mcc_description, mcc_category, 'VISA_MANUAL' as description_source
+from mcc_values

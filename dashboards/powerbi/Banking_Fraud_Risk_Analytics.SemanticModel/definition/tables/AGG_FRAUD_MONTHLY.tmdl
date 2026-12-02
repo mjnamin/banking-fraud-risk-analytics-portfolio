@@ -1,0 +1,121 @@
+table AGG_FRAUD_MONTHLY
+	lineageTag: 28228445-f5bb-4a0c-b7ab-220c2a7872a5
+
+	column MONTH_START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 741dfcf2-fd89-4b97-b15b-baf244e73d01
+		summarizeBy: none
+		sourceColumn: MONTH_START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ab335457-8b5a-4c2e-912a-422789e74acb
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a1a28f08-6468-4d8c-b83f-42c1be729c6c
+		summarizeBy: none
+		sourceColumn: CHANNEL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RISK_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(11)
+		lineageTag: 82986b61-b3aa-4aee-8645-d5fc4658f1ff
+		summarizeBy: none
+		sourceColumn: RISK_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: c647434a-e2e2-436d-9c48-4de1d95007b9
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 6501e952-54e5-4e41-a060-242144385a3e
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: c72cc5d2-d5e8-4a10-8bf1-1d7a9625a7fe
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 503a12e8-de61-451e-8a97-57b89412ce62
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: c6e18086-8329-441d-a851-25f59b39c7bf
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HIGH_RISK_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 230548fa-bb00-4a51-b1de-a75f19ddf4e8
+		summarizeBy: sum
+		sourceColumn: HIGH_RISK_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_FRAUD_MONTHLY = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AGG_FRAUD_MONTHLY", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

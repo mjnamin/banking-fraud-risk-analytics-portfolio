@@ -1,0 +1,121 @@
+table AGG_RISK_SCORE_PERFORMANCE
+	lineageTag: 1ee5d734-fd2d-45ff-915f-ec7a0f0d3661
+
+	column MONTH_START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: dd23c846-0b97-4664-9558-a0f06872ca39
+		summarizeBy: none
+		sourceColumn: MONTH_START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7752de7e-8d3e-4042-b511-e110128e9d27
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a6008c2d-840d-49ae-97b9-4bc48f12e96b
+		summarizeBy: none
+		sourceColumn: CHANNEL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RISK_SCORE
+		dataType: double
+		sourceProviderType: decimal(3, 0)
+		lineageTag: b07f5d85-deaf-423f-a88b-242ed73bf3bb
+		summarizeBy: sum
+		sourceColumn: RISK_SCORE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RISK_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(11)
+		lineageTag: 221e1e08-a431-43f5-b2b4-3ae6d40f795b
+		summarizeBy: none
+		sourceColumn: RISK_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 4968171d-9c04-4045-b2e8-08ed2637c06d
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 92a62b8b-36ff-460d-8bf6-5bce1768de21
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: b498a01d-1bdd-4caa-a053-f619dec211f9
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: c7767a9f-3c04-45e4-969a-572036ad3392
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: fa40e1c2-f56f-4123-8669-2dbda1fd859e
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_RISK_SCORE_PERFORMANCE = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AGG_RISK_SCORE_PERFORMANCE", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+# Large datasets
+data/raw/transactions_raw.csv
+data/cleaned/transactions_cleaned.csv
+data/ready/fraud_transactions_model_ready.csv
+
+
+# Local database exports
+*.dump
+*.backup
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Python
+notebooks/Data_truncate.ipynb
+__pycache__/
+.ipynb_checkpoints/
+
+
+# Power BI local state
+**/.pbi/
+report/archive/
+*.pbix
+
+# Phase 6 local validation and orchestration state
+.venv/
+.pytest_cache/
+.ruff_cache/
+ops/.env
+ops/evidence/
+ops/airflow/state/
+ops/airflow/secrets/

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "portfolio_page_1",
+    "portfolio_page_2",
+    "portfolio_page_3",
+    "portfolio_page_4",
+    "portfolio_page_5",
+    "portfolio_page_6"
+  ],
+  "activePageName": "portfolio_page_1",
+  "landingPageName": "portfolio_page_1"
+}

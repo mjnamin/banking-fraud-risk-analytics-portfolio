@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_transactions_enriched
+    description: >-
+      Transaction grain risk features and transparent rule-based score.
+      Exact demographic and financial profile attributes are not propagated;
+      only the customer state needed for the out-of-state rule is retained.
+    columns:
+      - name: transaction_id
+        data_tests: [not_null, unique]
+      - name: user_profile_matched_flag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: risk_score
+        description: Rule score from 0 to 110; not a fraud probability.
+        data_tests: [not_null]
+      - name: risk_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Low Risk, Medium Risk, High Risk]
+      - name: amount_parse_failure_flag
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]

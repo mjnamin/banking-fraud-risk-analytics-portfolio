@@ -1,0 +1,13 @@
+table 'Risk Indicators'
+	lineageTag: 55bcdb73-8c43-46da-9d2b-3af437c80f96
+
+	column Indicator
+		dataType: string
+		lineageTag: 5df568ba-cda6-4100-b8f6-7d758c105841
+		summarizeBy: none
+		sourceColumn: Indicator
+
+	partition 'Risk Indicators' = m
+		mode: import
+		source = #table(type table [Indicator = text], {{"Online"},{"Out of state"},{"Late night"},{"High amount"},{"High-risk MCC"},{"Transaction error"}})
+

@@ -1,0 +1,68 @@
+table DIM_TIME
+	lineageTag: 919f5a4a-cab3-4f03-a088-62441d1b0942
+
+	column HOUR_KEY
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 08a57137-e1b2-40d8-a2a9-c756fac6c70f
+		summarizeBy: none
+		sourceColumn: HOUR_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HOUR_NUMBER
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(2, 0)
+		lineageTag: aa6576db-0fdb-4697-86a5-dcee397adec1
+		summarizeBy: none
+		sourceColumn: HOUR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HOUR_LABEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b5e2fdf4-665e-489a-8c6e-c9d6a903f825
+		summarizeBy: none
+		sourceColumn: HOUR_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAYPART
+		dataType: string
+		sourceProviderType: nvarchar(9)
+		lineageTag: 3f868ec9-749e-42dc-90e1-4cf090073511
+		summarizeBy: none
+		sourceColumn: DAYPART
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_OVERNIGHT_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: bff91d18-6ef1-44b0-8c23-b33ac7bc11d3
+		summarizeBy: none
+		sourceColumn: IS_OVERNIGHT_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DIM_TIME = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "DIM_TIME", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

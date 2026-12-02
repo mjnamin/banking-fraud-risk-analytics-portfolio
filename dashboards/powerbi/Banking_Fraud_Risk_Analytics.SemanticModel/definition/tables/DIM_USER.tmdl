@@ -1,0 +1,81 @@
+table DIM_USER
+	lineageTag: d64dc1f2-77ad-454a-8f3d-9a306624811b
+
+	column USER_ID
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 541410fc-8d91-4fe2-86d6-7c53faea3c08
+		summarizeBy: none
+		sourceColumn: USER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AGE_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 80c1652d-08df-49f0-b5f6-051f8a261a4b
+		summarizeBy: none
+		sourceColumn: AGE_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FICO_BAND
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8d824159-d200-4467-bd4e-58f3c760b147
+		summarizeBy: none
+		sourceColumn: FICO_BAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 882a38b3-700e-4d86-9672-26ac9f8cf3fe
+		summarizeBy: none
+		sourceColumn: CUSTOMER_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column INCOME_BAND
+		dataType: string
+		sourceProviderType: nvarchar(11)
+		lineageTag: 458dabd7-e707-49b4-b4ba-166bf84349a7
+		summarizeBy: none
+		sourceColumn: INCOME_BAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEBT_TO_INCOME_BAND
+		dataType: string
+		sourceProviderType: nvarchar(9)
+		lineageTag: 45f1775c-2cd8-4834-828b-5766700fe7b4
+		summarizeBy: none
+		sourceColumn: DEBT_TO_INCOME_BAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREDIT_CARD_COUNT_BAND
+		dataType: string
+		sourceProviderType: nvarchar(7)
+		lineageTag: da6a0bfd-db58-4dc7-a0f7-2bd5b0be271f
+		summarizeBy: none
+		sourceColumn: CREDIT_CARD_COUNT_BAND
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_USER = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "DIM_USER", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

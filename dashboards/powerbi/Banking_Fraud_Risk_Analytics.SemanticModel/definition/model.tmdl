@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DIM_CHANNEL","DIM_DATE","DIM_MERCHANT","DIM_USER","FCT_TRANSACTIONS","AGG_DATA_QUALITY_SUMMARY","AGG_FRAUD_MONTHLY","AGG_MERCHANT_PERFORMANCE","AGG_RISK_SCORE_PERFORMANCE","AGG_TIME_PATTERNS","DIM_TIME","AIRFLOW_DBT_RUN_EVIDENCE","Score Cutoffs","Risk Indicators","Quality Fields","Profile Status"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_CHANNEL
+ref table DIM_DATE
+ref table DIM_MERCHANT
+ref table DIM_USER
+ref table FCT_TRANSACTIONS
+ref table AGG_DATA_QUALITY_SUMMARY
+ref table AGG_FRAUD_MONTHLY
+ref table AGG_MERCHANT_PERFORMANCE
+ref table AGG_RISK_SCORE_PERFORMANCE
+ref table AGG_TIME_PATTERNS
+ref table DIM_TIME
+ref table 'Score Cutoffs'
+ref table 'Risk Indicators'
+ref table 'Quality Fields'
+ref table 'Profile Status'
+ref table AIRFLOW_DBT_RUN_EVIDENCE
+
+ref cultureInfo en-US
+

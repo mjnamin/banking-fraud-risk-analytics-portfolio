@@ -1,0 +1,13 @@
+table 'Profile Status'
+	lineageTag: 8689d2e3-187d-4cfe-9885-ad395d56a76c
+
+	column Status
+		dataType: string
+		lineageTag: 6f231550-bc33-4f94-b411-d6558de5fa09
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition 'Profile Status' = m
+		mode: import
+		source = #table(type table [Status = text], {{"Matched"},{"Unmatched"}})
+

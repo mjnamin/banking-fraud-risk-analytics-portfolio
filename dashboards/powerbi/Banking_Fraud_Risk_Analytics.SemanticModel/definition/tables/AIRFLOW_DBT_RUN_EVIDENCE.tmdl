@@ -1,0 +1,209 @@
+table AIRFLOW_DBT_RUN_EVIDENCE
+	lineageTag: 768d3515-8d11-43e3-a20e-a7065b72e080
+
+	measure 'Latest Run Status' =
+			VAR LatestRow =
+				TOPN (
+					1,
+					ALL ( AIRFLOW_DBT_RUN_EVIDENCE ),
+					AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT], DESC,
+					AIRFLOW_DBT_RUN_EVIDENCE[CREATED_AT], DESC
+				)
+			RETURN COALESCE ( MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[STATUS] ), "No evidence" )
+		formatString: General
+		displayFolder: Pipeline
+		lineageTag: 0c6a8e32-9ab8-4079-a223-2e9647845921
+
+	measure 'Latest Run Test Summary' =
+			VAR LatestRow =
+				TOPN (
+					1,
+					ALL ( AIRFLOW_DBT_RUN_EVIDENCE ),
+					AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT], DESC,
+					AIRFLOW_DBT_RUN_EVIDENCE[CREATED_AT], DESC
+				)
+			VAR Passed = MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[TESTS_PASSED] )
+			VAR Failed = MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[TESTS_FAILED] )
+			RETURN
+				IF (
+					ISEMPTY ( LatestRow ),
+					"No evidence",
+					FORMAT ( Passed, "#,0" ) & " passed / " & FORMAT ( Failed, "#,0" ) & " failed"
+				)
+		formatString: General
+		displayFolder: Pipeline
+		lineageTag: a9af15a1-20ac-4219-ba87-4e99c534880b
+
+	measure 'Latest Run Models' =
+			VAR LatestRow =
+				TOPN (
+					1,
+					ALL ( AIRFLOW_DBT_RUN_EVIDENCE ),
+					AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT], DESC,
+					AIRFLOW_DBT_RUN_EVIDENCE[CREATED_AT], DESC
+				)
+			RETURN MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[MODELS_SUCCEEDED] )
+		formatString: #,0
+		displayFolder: Pipeline
+		lineageTag: 7642691e-1d21-437a-9597-4cec3f946453
+
+	measure 'Latest Run Duration' =
+			VAR LatestRow =
+				TOPN (
+					1,
+					ALL ( AIRFLOW_DBT_RUN_EVIDENCE ),
+					AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT], DESC,
+					AIRFLOW_DBT_RUN_EVIDENCE[CREATED_AT], DESC
+				)
+			VAR Seconds = MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[DURATION_SECONDS] )
+			RETURN
+				IF (
+					ISBLANK ( Seconds ),
+					"No evidence",
+					FORMAT ( QUOTIENT ( Seconds, 60 ), "0" ) & "m " & FORMAT ( MOD ( Seconds, 60 ), "00.0" ) & "s"
+				)
+		formatString: General
+		displayFolder: Pipeline
+		lineageTag: e33f6ca3-ff12-4c86-938a-16549300c5e3
+
+	measure 'Latest Run Finished UTC' =
+			VAR LatestRow =
+				TOPN (
+					1,
+					ALL ( AIRFLOW_DBT_RUN_EVIDENCE ),
+					AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT], DESC,
+					AIRFLOW_DBT_RUN_EVIDENCE[CREATED_AT], DESC
+				)
+			RETURN MAXX ( LatestRow, AIRFLOW_DBT_RUN_EVIDENCE[FINISHED_AT] )
+		formatString: yyyy-MM-dd HH:mm:ss
+		displayFolder: Pipeline
+		lineageTag: b5406fc9-1080-4982-b703-cae9a5a70bc6
+
+	column EXECUTION_ID
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: bbcefd4b-d04c-4577-b127-f711f317b0c7
+		summarizeBy: none
+		sourceColumn: EXECUTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCH_ID
+		dataType: string
+		sourceProviderType: nvarchar(64)
+		lineageTag: e0d4286d-6b0a-453a-8013-4e92308e1b8f
+		summarizeBy: none
+		sourceColumn: BATCH_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		sourceProviderType: nvarchar(4)
+		lineageTag: c63e3956-2a26-4fbe-93e6-694f7d6fa3ed
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column STARTED_AT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 2b66912b-76cd-447c-b149-2045ee6f8493
+		summarizeBy: none
+		sourceColumn: STARTED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINISHED_AT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a502a461-46e7-4c32-b510-226896e2c0a4
+		summarizeBy: none
+		sourceColumn: FINISHED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DURATION_SECONDS
+		dataType: double
+		formatString: #,0.000
+		sourceProviderType: decimal(18, 3)
+		lineageTag: 18eee930-2734-445f-a52d-f479c8616ffe
+		summarizeBy: none
+		sourceColumn: DURATION_SECONDS
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODELS_SUCCEEDED
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(10, 0)
+		lineageTag: b9e601df-7988-45c2-98f9-f91c84006ae7
+		summarizeBy: none
+		sourceColumn: MODELS_SUCCEEDED
+
+		annotation SummarizationSetBy = Automatic
+
+	column TESTS_PASSED
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(10, 0)
+		lineageTag: 002b98b2-b087-41c7-ae39-dc8abb746e7c
+		summarizeBy: none
+		sourceColumn: TESTS_PASSED
+
+		annotation SummarizationSetBy = Automatic
+
+	column TESTS_FAILED
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(10, 0)
+		lineageTag: 23e59d5c-987c-46f1-87c0-4af832bef5c0
+		summarizeBy: none
+		sourceColumn: TESTS_FAILED
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAILURE_STAGE
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: f5c6ec83-1a1e-4df9-a1d9-ddea409df141
+		summarizeBy: none
+		sourceColumn: FAILURE_STAGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 6d90d62c-3c12-4813-a6d5-27babb728c82
+		summarizeBy: none
+		sourceColumn: ERROR_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREATED_AT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 4eb10b52-ce12-44f2-a328-6c5a0022de31
+		summarizeBy: none
+		sourceColumn: CREATED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AIRFLOW_DBT_RUN_EVIDENCE = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AIRFLOW_DBT_RUN_EVIDENCE", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

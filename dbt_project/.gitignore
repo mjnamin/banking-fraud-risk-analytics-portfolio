@@ -1,0 +1,7 @@
+.env
+profiles.yml
+target/
+dbt_packages/
+logs/
+*.log
+dbt_internal_packages/

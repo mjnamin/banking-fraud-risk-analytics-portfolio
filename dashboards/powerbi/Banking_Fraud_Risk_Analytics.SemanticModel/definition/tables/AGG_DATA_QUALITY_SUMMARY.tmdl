@@ -1,0 +1,389 @@
+table AGG_DATA_QUALITY_SUMMARY
+	lineageTag: 253beb5a-1d04-4c87-bf42-99a32be5d8a7
+
+	column SUMMARY_GENERATED_AT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 734736c5-964c-4668-be61-90ef3ce01762
+		summarizeBy: none
+		sourceColumn: SUMMARY_GENERATED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(18, 0)
+		lineageTag: e71cc7db-0e16-45c5-8b79-093633320561
+		summarizeBy: sum
+		sourceColumn: SOURCE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FACT_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(18, 0)
+		lineageTag: da975801-2a26-477f-b0e5-b865b2b9a956
+		summarizeBy: sum
+		sourceColumn: FACT_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_COUNT_DIFFERENCE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 41393007-df19-480f-adf6-b039749b8197
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_COUNT_DIFFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: fe2b4739-9103-44ff-83a2-a29bf1de20e3
+		summarizeBy: sum
+		sourceColumn: SOURCE_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FACT_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 57fc1f9e-ca84-47de-8a28-f6bde8e11f98
+		summarizeBy: sum
+		sourceColumn: FACT_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_AMOUNT_DIFFERENCE
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 278e9672-22c6-4433-9b8f-974a942c1d64
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_AMOUNT_DIFFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 5ba2d8bf-4903-483a-b08d-8f21f2e49436
+		summarizeBy: sum
+		sourceColumn: SOURCE_CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FACT_CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 9b5d52a9-c35f-4807-9b48-ae8b7d05f1a4
+		summarizeBy: sum
+		sourceColumn: FACT_CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FRAUD_COUNT_DIFFERENCE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 4776aa32-03ab-4ba6-83ab-e8edc1a5f999
+		summarizeBy: sum
+		sourceColumn: FRAUD_COUNT_DIFFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 6dd9c92a-55e5-495f-ad16-d6a1b2f7224a
+		summarizeBy: sum
+		sourceColumn: SOURCE_CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FACT_CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 1604723f-d360-4656-9c9b-ee795007377e
+		summarizeBy: sum
+		sourceColumn: FACT_CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FRAUD_AMOUNT_DIFFERENCE
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: e94dcda1-637d-4115-94c2-550086e9ec86
+		summarizeBy: sum
+		sourceColumn: FRAUD_AMOUNT_DIFFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE_FACT_RECONCILIATION_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(4)
+		lineageTag: 3c6f0754-b23c-4914-8178-62385d1a357a
+		summarizeBy: none
+		sourceColumn: SOURCE_FACT_RECONCILIATION_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALID_AMOUNT_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: 4575d609-798d-4db3-b3bb-c1d3e0b6eb5d
+		summarizeBy: sum
+		sourceColumn: VALID_AMOUNT_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING_AMOUNT_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 6f579efa-ce3d-43c1-a8f2-8daae8cee17f
+		summarizeBy: sum
+		sourceColumn: MISSING_AMOUNT_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AMOUNT_PARSE_FAILURE_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: eeec07a7-f68a-40f0-8ca6-42d9b17296bb
+		summarizeBy: sum
+		sourceColumn: AMOUNT_PARSE_FAILURE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING_TIMESTAMP_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: ce0d816d-f0da-4956-8562-0f3f94e31c7b
+		summarizeBy: sum
+		sourceColumn: MISSING_TIMESTAMP_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIMESTAMP_PARSE_FAILURE_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 773e1743-c59e-4f08-a07e-04a89cf3602f
+		summarizeBy: sum
+		sourceColumn: TIMESTAMP_PARSE_FAILURE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING_FRAUD_LABEL_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 577a09cc-5943-4c6e-87ec-7c6abfc225f8
+		summarizeBy: sum
+		sourceColumn: MISSING_FRAUD_LABEL_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVALID_FRAUD_LABEL_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 4e35c120-6155-4ae0-b986-222e555e56d9
+		summarizeBy: sum
+		sourceColumn: INVALID_FRAUD_LABEL_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING_USER_ID_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 8e584c65-1103-4dd8-9ac5-7f5dc566f288
+		summarizeBy: sum
+		sourceColumn: MISSING_USER_ID_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USER_ID_PARSE_FAILURE_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 2a86adab-4d7d-4c06-9fe5-3ac4fc79bebf
+		summarizeBy: sum
+		sourceColumn: USER_ID_PARSE_FAILURE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING_MCC_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: 19bebbe3-df46-47cd-82ab-1265074176d3
+		summarizeBy: sum
+		sourceColumn: MISSING_MCC_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MCC_PARSE_FAILURE_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: b487947a-4575-479e-b0e1-eff17a3d9142
+		summarizeBy: sum
+		sourceColumn: MCC_PARSE_FAILURE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_LABELED_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: 80de14a2-0fbf-4931-8190-17fb2125076b
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_LABELED_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MATCHED_USER_PROFILE_COUNT
+		dataType: double
+		sourceProviderType: decimal(14, 0)
+		lineageTag: c35e8fb8-7d4e-481c-9316-26b3c96b16be
+		summarizeBy: sum
+		sourceColumn: MATCHED_USER_PROFILE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNMATCHED_USER_PROFILE_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: a5487a6d-df0d-4348-8ef2-aca6b219bdc3
+		summarizeBy: sum
+		sourceColumn: UNMATCHED_USER_PROFILE_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column US_STATE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: f177e545-19b1-47cb-8717-0bb294c9b7b9
+		summarizeBy: sum
+		sourceColumn: US_STATE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NON_US_OR_UNMAPPED_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: f7de8c4e-e39d-4ef7-a9cb-b9d9a0c357e6
+		summarizeBy: sum
+		sourceColumn: NON_US_OR_UNMAPPED_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNKNOWN_MERCHANT_LOCATION_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: 25d3d03a-b234-4013-ae16-e9bd4a755eb0
+		summarizeBy: sum
+		sourceColumn: UNKNOWN_MERCHANT_LOCATION_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ONLINE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(13, 0)
+		lineageTag: 37ca3ca0-8920-4a00-9cf6-2cac426d056a
+		summarizeBy: sum
+		sourceColumn: ONLINE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FIRST_TRANSACTION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 1af22d52-76f4-4a36-bd90-f95ed07f0ecf
+		summarizeBy: none
+		sourceColumn: FIRST_TRANSACTION_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LAST_TRANSACTION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: de17de38-df91-4ab0-b8a7-408062f3a14e
+		summarizeBy: none
+		sourceColumn: LAST_TRANSACTION_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition AGG_DATA_QUALITY_SUMMARY = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AGG_DATA_QUALITY_SUMMARY", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

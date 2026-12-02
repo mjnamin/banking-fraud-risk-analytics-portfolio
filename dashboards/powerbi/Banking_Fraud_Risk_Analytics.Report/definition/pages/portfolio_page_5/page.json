@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "portfolio_page_5",
+  "displayName": "High-Risk Review Queue",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3ec303e23eafbc9f2e49",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FCT_TRANSACTIONS"
+              }
+            },
+            "Property": "RISK_LEVEL"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FCT_TRANSACTIONS",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "RISK_LEVEL"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'High Risk'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "7418dc4f1696026edc54",
+      "type": "DataFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "c441cfe19b03c0b9fbad",
+      "type": "DataFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "f0738b31edcabc3b557e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "f72abc074947aebd0eb6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "8b03bbfb86536a3249aa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "1658a251eac7c333d690",
+      "type": "NoFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "873148a03481aa9f3f54",
+      "type": "NoFilter"
+    },
+    {
+      "source": "48dfa71d46b5b34b3a87",
+      "target": "173c97421b31a28fde1e",
+      "type": "NoFilter"
+    }
+  ]
+}

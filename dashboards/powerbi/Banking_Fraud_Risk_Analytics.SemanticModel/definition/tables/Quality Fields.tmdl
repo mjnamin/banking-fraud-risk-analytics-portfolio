@@ -1,0 +1,13 @@
+table 'Quality Fields'
+	lineageTag: a7c12aab-f78b-470c-a7fa-0b0ac1880cf9
+
+	column Field
+		dataType: string
+		lineageTag: 31c58394-9187-437c-9844-872ef6a880fc
+		summarizeBy: none
+		sourceColumn: Field
+
+	partition 'Quality Fields' = m
+		mode: import
+		source = #table(type table [Field = text], {{"Amount missing"},{"Amount parse"},{"Timestamp missing"},{"Timestamp parse"},{"Fraud label missing"},{"Fraud label invalid"},{"User ID missing"},{"MCC missing"}})
+

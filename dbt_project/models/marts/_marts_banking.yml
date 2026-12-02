@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per transaction date, with calendar attributes for reporting.
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+      - name: year_month
+        description: Sortable year and month label for monthly reporting.
+  - name: dim_time
+    description: One row per hour of day, with readable hour and daypart labels.
+    columns:
+      - name: hour_key
+        data_tests: [not_null, unique]
+      - name: hour_label
+        data_tests: [not_null, unique]
+  - name: mcc_lookup
+    description: Curated Visa merchant category labels; unlisted codes remain explicitly unmapped.
+    columns:
+      - name: mcc
+        data_tests: [not_null, unique]
+      - name: description_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [VISA_MANUAL]
+  - name: dim_channel
+    description: Distinct transaction channels used by the fact table.
+    columns:
+      - name: channel_key
+        data_tests: [not_null, unique]
+  - name: dim_merchant
+    description: Merchant-location and MCC grain; state coverage and MCC mapping status are explicit.
+    columns:
+      - name: merchant_key
+        data_tests: [not_null, unique]
+      - name: merchant_location_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [US_STATE, NON_US_OR_UNMAPPED, UNKNOWN]
+      - name: mcc_description_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [VISA_MANUAL, UNMAPPED]
+  - name: dim_user
+    description: De-identified, bucketed customer attributes; exact income, debt, ZIP, and gender are omitted.
+    columns:
+      - name: user_id
+        data_tests: [not_null, unique]
+  - name: fct_transactions
+    description: >-
+      Fact grain is one row per source transaction. Confirmed fraud is retained
+      for retrospective evaluation; risk_score is a rule score, not a probability.
+    columns:
+      - name: transaction_id
+        data_tests: [not_null, unique]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: channel_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_channel')
+                field: channel_key
+      - name: merchant_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_merchant')
+                field: merchant_key
+      - name: hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: hour_key
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+      - name: is_fraud
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: agg_fraud_monthly
+    description: Monthly channel and risk-tier totals; rates should be ratios of additive counts and amounts.
+  - name: agg_time_patterns
+    description: Monthly weekday, hour, daypart, and channel totals for time-pattern visuals.
+  - name: agg_merchant_performance
+    description: Monthly channel, MCC, and merchant-location totals for merchant analysis.
+  - name: agg_risk_score_performance
+    description: Monthly channel and rule-score totals for retrospective score evaluation.
+  - name: agg_data_quality_summary
+    description: Point-in-time model summary with source-to-fact reconciliation and coverage counts.
+    columns:
+      - name: summary_generated_at
+        data_tests: [not_null]
+      - name: source_fact_reconciliation_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [PASS, FAIL]

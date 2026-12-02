@@ -1,0 +1,94 @@
+table DIM_MERCHANT
+	lineageTag: 948d4204-2c7f-4dcf-b8bf-b62d44277f43
+
+	column MERCHANT_KEY
+		dataType: string
+		sourceProviderType: nvarchar(32)
+		lineageTag: 3f1928ca-206b-4ba5-a6c2-9543680a35bd
+		summarizeBy: none
+		sourceColumn: MERCHANT_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_ID
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 0)
+		lineageTag: e8f95e96-7b43-47a9-a5b5-d77038bfd46e
+		summarizeBy: none
+		sourceColumn: MERCHANT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MERCHANT_CITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0f94f4f6-4db0-4058-96fe-985d088a430c
+		summarizeBy: none
+		sourceColumn: MERCHANT_CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 58f2c0da-1d62-4ae2-b3ee-33f596860b52
+		summarizeBy: none
+		sourceColumn: MERCHANT_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_ZIP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 430dfb82-9690-48a1-b7b3-b84850925ccc
+		summarizeBy: none
+		sourceColumn: MERCHANT_ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column MCC
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(4, 0)
+		lineageTag: 088f7a20-8925-4943-ac1a-9b95e16e6a13
+		summarizeBy: none
+		sourceColumn: MCC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MCC_CATEGORY
+		dataType: string
+		lineageTag: 302ee7ae-81c5-4fff-9dad-ff71268e56ca
+		summarizeBy: none
+		sourceColumn: MCC_CATEGORY
+
+	column MCC_DESCRIPTION
+		dataType: string
+		lineageTag: cc427bfe-3543-4f5e-87f6-c771df36c1bb
+		summarizeBy: none
+		sourceColumn: MCC_DESCRIPTION
+
+	column MERCHANT_LOCATION_TYPE
+		dataType: string
+		lineageTag: b892700c-afb0-4943-80cb-b1d39e997641
+		summarizeBy: none
+		sourceColumn: MERCHANT_LOCATION_TYPE
+
+	partition DIM_MERCHANT = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "DIM_MERCHANT", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

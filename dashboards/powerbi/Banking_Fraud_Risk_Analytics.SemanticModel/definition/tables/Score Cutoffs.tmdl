@@ -1,0 +1,13 @@
+table 'Score Cutoffs'
+	lineageTag: 4a49e000-bca7-446a-a4dd-946b2e30f762
+
+	column Cutoff
+		dataType: int64
+		lineageTag: d9639ae0-ca7c-4865-84d9-e55b6ce456c9
+		summarizeBy: none
+		sourceColumn: Cutoff
+
+	partition 'Score Cutoffs' = m
+		mode: import
+		source = #table(type table [Cutoff = Int64.Type], {{0},{10},{20},{30},{40},{50},{60},{70},{80},{90},{100},{110}})
+

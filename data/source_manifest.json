@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "created_on": "2026-11-27",
+  "dataset": "IBM credit card transactions and user profiles",
+  "s3_bucket": "replace-with-your-private-bucket",
+  "s3_region": "us-east-1",
+  "s3_prefix": "banking/raw/ibm_credit_card_transactions/",
+  "files": [
+    {
+      "local_file": "data/raw/transactions_raw.csv",
+      "s3_key": "banking/raw/ibm_credit_card_transactions/transactions_raw.csv",
+      "size_bytes": 2350744057,
+      "sha256": "b01fa323c98522f8c710c7f7242581860c97c50183f1c5fa9e772e5c674a7f15",
+      "md5": "e7862a79122ecb7b77bd2767b5d806db",
+      "s3_display_size": "2.2 GB",
+      "s3_etag": "e7862a79122ecb7b77bd2767b5d806db",
+      "s3_checksum": {
+        "algorithm": "CRC64NVME",
+        "type": "FULL_OBJECT",
+        "value_base64": "HDFYIh9h8kA="
+      },
+      "role": "historical_transactions"
+    },
+    {
+      "local_file": "data/raw/users_raw.csv",
+      "s3_key": "banking/raw/ibm_credit_card_transactions/users_raw.csv",
+      "size_bytes": 224394,
+      "sha256": "99eff71679d5dcf3f49e537fd65ba848271faa4e8ba8e4d9ab368c26034a3d03",
+      "md5": "1cd5239c0975919d431749d5d7a71dd3",
+      "s3_display_size": "219.1 KB",
+      "s3_etag": "1cd5239c0975919d431749d5d7a71dd3",
+      "role": "historical_users"
+    },
+    {
+      "local_file": "data/synthetic/incremental_transactions_sample.csv",
+      "s3_key": "banking/raw/ibm_credit_card_transactions/simulated/incremental_transactions_sample.csv",
+      "size_bytes": 11008,
+      "sha256": "b43505075244934a353e3093126f88757028f396f77ee88ae1d24f0dd2ab8642",
+      "row_count": 100,
+      "role": "simulated_incremental_only",
+      "upload_status": "not_uploaded"
+    }
+  ]
+}

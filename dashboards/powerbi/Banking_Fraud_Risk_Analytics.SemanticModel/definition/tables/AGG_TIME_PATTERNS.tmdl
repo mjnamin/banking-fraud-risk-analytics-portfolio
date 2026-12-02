@@ -1,0 +1,150 @@
+table AGG_TIME_PATTERNS
+	lineageTag: b5b30641-0679-4b62-833c-ad432197ca4b
+
+	column MONTH_START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 2e0246c2-f5ca-4f2a-820f-d79d95824cf6
+		summarizeBy: none
+		sourceColumn: MONTH_START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e951f8e6-997b-436e-a9f7-f528286f285e
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO_DAY_OF_WEEK
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 4bf60144-ebf5-4fae-bbe7-9c29031d210d
+		summarizeBy: sum
+		sourceColumn: ISO_DAY_OF_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9ce0d263-ec17-4a8c-afc0-d18239a68a6c
+		summarizeBy: none
+		sourceColumn: DAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOUR_KEY
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: d9655d9f-19f4-4442-871d-3578fbba666c
+		summarizeBy: none
+		sourceColumn: HOUR_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HOUR_LABEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 82e30294-ab3a-4fb4-a721-eaa2af18209d
+		summarizeBy: none
+		sourceColumn: HOUR_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAYPART
+		dataType: string
+		sourceProviderType: nvarchar(9)
+		lineageTag: ee99695d-b2ff-47b3-960d-c34ec216e540
+		summarizeBy: none
+		sourceColumn: DAYPART
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ba711d68-d01f-4049-bab2-ef426e20e374
+		summarizeBy: none
+		sourceColumn: CHANNEL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 7888dd6a-1869-459d-988d-3be57b98c916
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 5550d301-78cd-49b8-b1e2-673ed93716b6
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: ef844516-2b73-412b-9d3e-ed422af8db03
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: b452da82-e988-4b3e-8175-b1c5607fadb1
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: d7c76b41-129d-485e-a09c-11b50a311f14
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_TIME_PATTERNS = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AGG_TIME_PATTERNS", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

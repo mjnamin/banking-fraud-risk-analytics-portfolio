@@ -1,0 +1,148 @@
+table AGG_MERCHANT_PERFORMANCE
+	lineageTag: 0d48c818-d6ae-4da7-acaf-b69b904edf57
+
+	column MONTH_START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: dac37cde-6454-4892-a87f-f968259113e7
+		summarizeBy: none
+		sourceColumn: MONTH_START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3869fd0c-efb1-4593-97c1-8a09a7ce15a6
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column MCC
+		dataType: double
+		sourceProviderType: decimal(4, 0)
+		lineageTag: f8ad0cc3-a94c-4108-ad8d-2dfef5a489e7
+		summarizeBy: sum
+		sourceColumn: MCC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MCC_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 79df9042-070b-4513-bdf8-69ee4a5a3adb
+		summarizeBy: none
+		sourceColumn: MCC_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column MCC_CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 85200fd2-81b7-4c89-8436-ef91324e1f80
+		summarizeBy: none
+		sourceColumn: MCC_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 72d824fa-a388-453b-ac24-1fd95219dc12
+		summarizeBy: none
+		sourceColumn: MERCHANT_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_LOCATION_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(18)
+		lineageTag: 35ab8850-5597-497c-b79a-820d65a342f9
+		summarizeBy: none
+		sourceColumn: MERCHANT_LOCATION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 78c62c46-05d3-4e97-8246-ca58ad797839
+		summarizeBy: none
+		sourceColumn: CHANNEL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 13e5f478-9e81-4222-b7b0-7c52edcf0eb2
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 809d14e0-ce29-463a-8bb9-26d88a4b8a64
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_COUNT
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: f44157cb-0dca-4051-8806-98a9394e9476
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ELIGIBLE_TRANSACTION_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 2eeb13be-a270-4557-8d3f-88e0b91a1209
+		summarizeBy: sum
+		sourceColumn: ELIGIBLE_TRANSACTION_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONFIRMED_FRAUD_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 444b1913-cc20-41b8-a0bb-b6cb14f6c854
+		summarizeBy: sum
+		sourceColumn: CONFIRMED_FRAUD_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_MERCHANT_PERFORMANCE = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "AGG_MERCHANT_PERFORMANCE", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

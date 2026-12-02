@@ -1,0 +1,20 @@
+services:
+  airflow:
+    build:
+      context: ../..
+      dockerfile: ops/airflow/Dockerfile
+    command: standalone
+    env_file: ../.env
+    environment:
+      AIRFLOW_HOME: /opt/airflow/state
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/ops/airflow/dags
+      PYTHONPATH: /opt/airflow/project
+      PIPELINE_EVIDENCE_DIR: /opt/airflow/state/evidence
+      DBT_PROFILES_DIR: /opt/airflow/secrets
+      SNOWFLAKE_PRIVATE_KEY_PATH: /opt/airflow/secrets/key.p8
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ../..:/opt/airflow/project:ro
+      - ./state:/opt/airflow/state
+      - ./secrets:/opt/airflow/secrets:ro

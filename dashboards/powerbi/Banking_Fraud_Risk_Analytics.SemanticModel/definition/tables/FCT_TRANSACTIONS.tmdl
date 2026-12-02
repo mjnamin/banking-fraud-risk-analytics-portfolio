@@ -1,0 +1,469 @@
+table FCT_TRANSACTIONS
+	lineageTag: d2c56ea8-3541-4051-acec-915076c78510
+
+	measure 'Total Transactions' = COUNTROWS('FCT_TRANSACTIONS')
+		formatString: 0
+		lineageTag: 8751ad16-bd19-4b5e-bbef-36f70a4fa40e
+
+	measure 'Fraud Transactions' = CALCULATE([Total Transactions], 'FCT_TRANSACTIONS'[IS_FRAUD] = 1)
+		formatString: 0
+		lineageTag: 87186ffa-c3a2-40bd-9a47-1b28ea67ccaa
+
+	measure 'Fraud Rate' = DIVIDE([Fraud Transactions], [Total Transactions], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8d076ebf-8fc8-4766-8cd3-c2001f4e5e91
+
+	measure 'Fraud Amount' = CALCULATE(SUM(FCT_TRANSACTIONS[AMOUNT]), FCT_TRANSACTIONS[IS_FRAUD] = 1)
+		lineageTag: 68d618ef-0bc8-43ea-ada4-262dc192274a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Eligible Transactions' = CALCULATE(COUNTROWS(FCT_TRANSACTIONS), KEEPFILTERS(FCT_TRANSACTIONS[IS_FRAUD] IN {0, 1}))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 75527d51-056e-450e-85b4-1b32780f6a49
+
+	measure 'Confirmed Fraud' = CALCULATE(COUNTROWS(FCT_TRANSACTIONS), KEEPFILTERS(FCT_TRANSACTIONS[IS_FRAUD] = 1))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: a6787ecb-5ac3-40a0-95ae-651de567c006
+
+	measure 'Confirmed Fraud Rate' = DIVIDE([Confirmed Fraud], [Eligible Transactions])
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: adaa497a-e216-4a6c-8444-1d02696878a1
+
+	measure 'Confirmed Fraud Amount' = CALCULATE(SUM(FCT_TRANSACTIONS[AMOUNT]), KEEPFILTERS(FCT_TRANSACTIONS[IS_FRAUD] = 1))
+		formatString: $#,0.00
+		displayFolder: Portfolio
+		lineageTag: 7bdd3d78-7a2c-44c3-9118-d486b90cfe57
+
+	measure 'Average Fraud Amount' = DIVIDE([Confirmed Fraud Amount], CALCULATE(COUNT(FCT_TRANSACTIONS[AMOUNT]), KEEPFILTERS(FCT_TRANSACTIONS[IS_FRAUD]=1)))
+		formatString: $#,0.00
+		displayFolder: Portfolio
+		lineageTag: 8b85cff8-c129-4a23-affc-c8865e309dde
+
+	measure 'High-Risk Count' = CALCULATE([Eligible Transactions], KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk"))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 74e0d3f2-5572-45ef-bab4-9f72962af437
+
+	measure 'Queue Share' = DIVIDE([High-Risk Count], CALCULATE([Eligible Transactions], REMOVEFILTERS(FCT_TRANSACTIONS[RISK_LEVEL])))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 5672555c-dbab-4460-9258-bc29733e4cf5
+
+	measure 'Queue Amount' = CALCULATE(SUM(FCT_TRANSACTIONS[AMOUNT]), KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk"), KEEPFILTERS(FCT_TRANSACTIONS[IS_FRAUD] IN {0,1}))
+		formatString: $#,0
+		displayFolder: Portfolio
+		lineageTag: 1f813a0f-89df-482e-9048-7135fc45658f
+
+	measure 'Queue Highest Score' = CALCULATE(MAX(FCT_TRANSACTIONS[RISK_SCORE]), KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk"))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 28e080b5-bb61-47bb-8c12-a9ba8e067751
+
+	measure 'High-Risk Fraud Rate' = CALCULATE([Confirmed Fraud Rate], KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk"))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 339009cb-5f97-4267-a688-62cb9b9e3b85
+
+	measure 'High-Risk Fraud Capture' = DIVIDE(CALCULATE([Confirmed Fraud], KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk")), [Confirmed Fraud])
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 4e5208b1-f5ad-4805-9af5-bf441351852a
+
+	measure 'High vs Low Rate Lift' = DIVIDE([High-Risk Fraud Rate], CALCULATE([Confirmed Fraud Rate], FCT_TRANSACTIONS[RISK_LEVEL]="Low Risk"))
+		formatString: 0.0"x"
+		displayFolder: Portfolio
+		lineageTag: ac848a50-3764-45e0-af29-cf28e302b073
+
+	measure 'High-Risk Fraud Amount' = CALCULATE([Confirmed Fraud Amount], KEEPFILTERS(FCT_TRANSACTIONS[RISK_LEVEL]="High Risk"))
+		formatString: $#,0
+		displayFolder: Portfolio
+		lineageTag: acfaa446-0912-4155-a477-429d388d9dc0
+
+	measure 'Online Fraud Rate' = CALCULATE([Confirmed Fraud Rate], KEEPFILTERS(DIM_CHANNEL[CHANNEL_NAME]="ONLINE"))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 37f6c0c0-cd0a-45b7-8b7c-e87973579d01
+
+	measure 'Transaction Share' = DIVIDE([Eligible Transactions], CALCULATE([Eligible Transactions], ALLSELECTED(FCT_TRANSACTIONS[RISK_LEVEL])))
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 449aba22-e2b6-4320-83c8-d51d8164c302
+
+	measure 'Fraud Share' = DIVIDE([Confirmed Fraud], CALCULATE([Confirmed Fraud], ALLSELECTED(FCT_TRANSACTIONS[RISK_LEVEL])))
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 6302f9e4-08fb-4bf5-a32b-8dc3454c246e
+
+	measure 'Merchant MCC Count' = CALCULATE(DISTINCTCOUNT(DIM_MERCHANT[MCC]), CROSSFILTER(FCT_TRANSACTIONS[MERCHANT_KEY],DIM_MERCHANT[MERCHANT_KEY],BOTH))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: df49875e-eec4-4cfc-9759-e82060ad5f5e
+
+	measure 'Qualified MCC Fraud Rate' = IF([Eligible Transactions]>=1000,[Confirmed Fraud Rate])
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 4a3fd729-c78f-40c2-b2f2-e82593c4b4da
+
+	measure 'Highest Rate MCC' = VAR q=TOPN(1,FILTER(ADDCOLUMNS(VALUES(DIM_MERCHANT[MCC]),"r",[Qualified MCC Fraud Rate]),NOT ISBLANK([r])),[r],DESC,DIM_MERCHANT[MCC],ASC) RETURN CONCATENATEX(q,DIM_MERCHANT[MCC],", ")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: c256ea77-abff-443a-be01-8896a9412caf
+
+	measure 'Location Coverage' = DIVIDE(CALCULATE([Eligible Transactions], KEEPFILTERS(DIM_MERCHANT[MERCHANT_LOCATION_TYPE]="US_STATE")),[Eligible Transactions])
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 4edba8d3-1be6-4e54-82f3-e18bd64cd224
+
+	measure 'Cutoff Review Share' = VAR c=SELECTEDVALUE('Score Cutoffs'[Cutoff],0) RETURN DIVIDE(CALCULATE([Eligible Transactions], FILTER(ALLSELECTED(FCT_TRANSACTIONS[RISK_SCORE]),FCT_TRANSACTIONS[RISK_SCORE]>=c)),[Eligible Transactions])
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 46268e57-d35c-4c06-a9aa-b24b2a0a1e33
+
+	measure 'Cutoff Fraud Capture' = VAR c=SELECTEDVALUE('Score Cutoffs'[Cutoff],0) RETURN DIVIDE(CALCULATE([Confirmed Fraud], FILTER(ALLSELECTED(FCT_TRANSACTIONS[RISK_SCORE]),FCT_TRANSACTIONS[RISK_SCORE]>=c)),[Confirmed Fraud])
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: e3af8b4f-4302-42bd-9132-b0021605cc0e
+
+	measure 'Indicator Transactions' = SWITCH(SELECTEDVALUE('Risk Indicators'[Indicator]),"Online",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[ONLINE_TRANSACTION_FLAG]=1)),"Out of state",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[OUT_OF_STATE_FLAG]=1)),"Late night",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[LATE_NIGHT_FLAG]=1)),"High amount",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[HIGH_AMOUNT_FLAG]=1)),"High-risk MCC",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[HIGH_RISK_MCC_FLAG]=1)),"Transaction error",CALCULATE([Eligible Transactions],KEEPFILTERS(FCT_TRANSACTIONS[ERROR_FLAG]=1)))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 906f0eb1-dee5-4524-9c00-10a3d768dfb5
+
+	measure 'Indicator Fraud Rate' = SWITCH(SELECTEDVALUE('Risk Indicators'[Indicator]),"Online",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[ONLINE_TRANSACTION_FLAG]=1)),"Out of state",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[OUT_OF_STATE_FLAG]=1)),"Late night",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[LATE_NIGHT_FLAG]=1)),"High amount",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[HIGH_AMOUNT_FLAG]=1)),"High-risk MCC",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[HIGH_RISK_MCC_FLAG]=1)),"Transaction error",CALCULATE([Confirmed Fraud Rate],KEEPFILTERS(FCT_TRANSACTIONS[ERROR_FLAG]=1)))
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: c1a8e427-37ec-4549-89e0-7ca1315c5100
+
+	measure 'Score Reasons' = IF(SELECTEDVALUE(FCT_TRANSACTIONS[ONLINE_TRANSACTION_FLAG])=1,"Online; ","") & IF(SELECTEDVALUE(FCT_TRANSACTIONS[OUT_OF_STATE_FLAG])=1,"Out of state; ","") & IF(SELECTEDVALUE(FCT_TRANSACTIONS[LATE_NIGHT_FLAG])=1,"Late night; ","") & IF(SELECTEDVALUE(FCT_TRANSACTIONS[HIGH_AMOUNT_FLAG])=1,"High amount; ","") & IF(SELECTEDVALUE(FCT_TRANSACTIONS[HIGH_RISK_MCC_FLAG])=1,"High-risk MCC; ","") & IF(SELECTEDVALUE(FCT_TRANSACTIONS[ERROR_FLAG])=1,"Transaction error; ","")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: 36959271-25a0-4d1e-8aee-d0d05939f19a
+
+	measure 'Selected Transaction' = IF(HASONEVALUE(FCT_TRANSACTIONS[TRANSACTION_ID]),FORMAT(SELECTEDVALUE(FCT_TRANSACTIONS[TRANSACTION_ID]),"0"),"Select a row")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: 8cb03583-fefc-4364-a7d7-b22ccb8c71bc
+
+	measure 'Selected Amount' = IF(HASONEVALUE(FCT_TRANSACTIONS[TRANSACTION_ID]),FORMAT(SELECTEDVALUE(FCT_TRANSACTIONS[AMOUNT]),"$#,0.00"),"—")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: 854ef78f-a1e5-4a26-9238-aae669c3dc22
+
+	measure 'Selected Score' = IF(HASONEVALUE(FCT_TRANSACTIONS[TRANSACTION_ID]),FORMAT(SELECTEDVALUE(FCT_TRANSACTIONS[RISK_SCORE]),"0"),"—")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: fdc745bc-a6fd-4231-b0e7-f5f134287b17
+
+	measure 'Selected Reasons' = IF(HASONEVALUE(FCT_TRANSACTIONS[TRANSACTION_ID]),[Score Reasons],"Select a row")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: 953d5130-8bfd-46e9-820d-85657db1c9df
+
+	measure 'Fact Rows Snapshot' = SUM(AGG_DATA_QUALITY_SUMMARY[FACT_TRANSACTION_COUNT])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 81929f1b-06c5-4d92-b7a3-a6756c5f5b43
+
+	measure 'Eligible Rows Snapshot' = SUM(AGG_DATA_QUALITY_SUMMARY[ELIGIBLE_LABELED_TRANSACTION_COUNT])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 70e23d06-6ef5-41c2-8042-ec0e1437451a
+
+	measure 'Profile Match Snapshot' = DIVIDE(SUM(AGG_DATA_QUALITY_SUMMARY[MATCHED_USER_PROFILE_COUNT]),SUM(AGG_DATA_QUALITY_SUMMARY[FACT_TRANSACTION_COUNT]))
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 174339a9-124b-405f-87d5-8f056d4a436b
+
+	measure 'Unknown Location Snapshot' = SUM(AGG_DATA_QUALITY_SUMMARY[UNKNOWN_MERCHANT_LOCATION_TRANSACTION_COUNT])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: cb9f4329-780c-4bb9-9755-930e06181093
+
+	measure 'Date Coverage Snapshot' = FORMAT(MIN(AGG_DATA_QUALITY_SUMMARY[FIRST_TRANSACTION_DATE]),"yyyy") & "–" & FORMAT(MAX(AGG_DATA_QUALITY_SUMMARY[LAST_TRANSACTION_DATE]),"yyyy")
+		formatString: General
+		displayFolder: Portfolio
+		lineageTag: 00d6e62b-4e9d-4f29-bccd-f954bd934c50
+
+	measure 'Transaction Count Difference' = SUM(AGG_DATA_QUALITY_SUMMARY[TRANSACTION_COUNT_DIFFERENCE])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: c692bfc4-8a24-4961-a77e-6ecb04fe3616
+
+	measure 'Transaction Amount Difference' = SUM(AGG_DATA_QUALITY_SUMMARY[TRANSACTION_AMOUNT_DIFFERENCE])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 17a36cb9-fd49-4d87-9ade-c136306bd035
+
+	measure 'Fraud Count Difference' = SUM(AGG_DATA_QUALITY_SUMMARY[FRAUD_COUNT_DIFFERENCE])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 098188d5-dfb6-46dd-a822-9d2a43e41ea9
+
+	measure 'Fraud Amount Difference' = SUM(AGG_DATA_QUALITY_SUMMARY[FRAUD_AMOUNT_DIFFERENCE])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 1f4e286b-1a3e-4f9c-a4fd-6d0792e02f3f
+
+	measure 'Exception Count' = SWITCH(SELECTEDVALUE('Quality Fields'[Field]),"Amount missing",SUM(AGG_DATA_QUALITY_SUMMARY[MISSING_AMOUNT_COUNT]),"Amount parse",SUM(AGG_DATA_QUALITY_SUMMARY[AMOUNT_PARSE_FAILURE_COUNT]),"Timestamp missing",SUM(AGG_DATA_QUALITY_SUMMARY[MISSING_TIMESTAMP_COUNT]),"Timestamp parse",SUM(AGG_DATA_QUALITY_SUMMARY[TIMESTAMP_PARSE_FAILURE_COUNT]),"Fraud label missing",SUM(AGG_DATA_QUALITY_SUMMARY[MISSING_FRAUD_LABEL_COUNT]),"Fraud label invalid",SUM(AGG_DATA_QUALITY_SUMMARY[INVALID_FRAUD_LABEL_COUNT]),"User ID missing",SUM(AGG_DATA_QUALITY_SUMMARY[MISSING_USER_ID_COUNT]),"MCC missing",SUM(AGG_DATA_QUALITY_SUMMARY[MISSING_MCC_COUNT]))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 2acb8a63-df56-419a-9b49-f9683cf07879
+
+	measure 'Profile Rows' = SWITCH(SELECTEDVALUE('Profile Status'[Status]),"Matched",SUM(AGG_DATA_QUALITY_SUMMARY[MATCHED_USER_PROFILE_COUNT]),"Unmatched",SUM(AGG_DATA_QUALITY_SUMMARY[UNMATCHED_USER_PROFILE_COUNT]))
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: b5ee6ba3-836c-4806-831d-22b5b51929dc
+
+	measure 'Top MCC Fraud Count' = IF(RANKX(ALLSELECTED(DIM_MERCHANT[MCC]),[Confirmed Fraud],,DESC,Dense)<=10,[Confirmed Fraud])
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 028844db-a603-45e6-8c79-32cefee25ea4
+
+	measure 'Top MCC Fraud Rate' = IF(RANKX(ALLSELECTED(DIM_MERCHANT[MCC]),[Qualified MCC Fraud Rate],,DESC,Dense)<=10,[Qualified MCC Fraud Rate])
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 215e5595-76d2-4633-a0c1-c8190db374ea
+
+	measure 'Top MCC Fraud Amount' = IF(RANKX(ALLSELECTED(DIM_MERCHANT[MCC]),[Confirmed Fraud Amount],,DESC,Dense)<=10,[Confirmed Fraud Amount])
+		formatString: $#,0
+		displayFolder: Portfolio
+		lineageTag: 80a1a0ea-428f-4680-aa17-fbf96b4de122
+
+	measure 'Top State Fraud Amount' = IF(RANKX(ALLSELECTED(DIM_MERCHANT[MERCHANT_STATE]),[Confirmed Fraud Amount],,DESC,Dense)<=10,[Confirmed Fraud Amount])
+		formatString: $#,0
+		displayFolder: Portfolio
+		lineageTag: 26de3cb3-567e-4e60-9e63-d182dba8b8b1
+
+	measure 'Fraud Heat Color' = VAR r=[Confirmed Fraud Rate] RETURN SWITCH(TRUE(),ISBLANK(r),"#F4F7FA",r>=0.005,"#7BBFC0",r>=0.002,"#A7D3D4",r>=0.001,"#CCE6E6","#EFF7F7")
+		displayFolder: Portfolio
+		lineageTag: 5e7993c9-1e4b-4da8-8f0d-9649a1e5bc3f
+
+	column TRANSACTION_ID
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 0)
+		lineageTag: feb61293-6d08-488f-bf8d-f5b2cf925e2f
+		summarizeBy: count
+		sourceColumn: TRANSACTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE_KEY
+		dataType: double
+		sourceProviderType: decimal(8, 0)
+		lineageTag: fcdfccce-a959-4db5-ad96-3306bb08bf21
+		summarizeBy: none
+		sourceColumn: DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CHANNEL_KEY
+		dataType: string
+		sourceProviderType: nvarchar(32)
+		lineageTag: 833382a7-8653-4ade-850a-c1333ea90508
+		summarizeBy: none
+		sourceColumn: CHANNEL_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANT_KEY
+		dataType: string
+		sourceProviderType: nvarchar(32)
+		lineageTag: c1c2666d-007d-45e2-9a38-3c15ed7f7a53
+		summarizeBy: none
+		sourceColumn: MERCHANT_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column USER_ID
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: fc52c3ac-7d55-4c1e-aef0-bcd6335ea097
+		summarizeBy: none
+		sourceColumn: USER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRANSACTION_TIMESTAMP
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 83ac6921-b8c5-44b6-af02-ab733c8e06a7
+		summarizeBy: none
+		sourceColumn: TRANSACTION_TIMESTAMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 7e206dc6-e93a-4b61-8e38-4479994944a8
+		summarizeBy: none
+		sourceColumn: TRANSACTION_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AMOUNT
+		dataType: double
+		formatString: $#,0.00
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 72c948a2-5881-4523-92dc-7f53c8dda973
+		summarizeBy: sum
+		sourceColumn: AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IS_FRAUD
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 3eb9189a-545f-42f8-96d7-9d49c449b6ff
+		summarizeBy: sum
+		sourceColumn: IS_FRAUD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ERROR_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 3d63eb30-02cd-451c-930f-75160d2f9377
+		summarizeBy: sum
+		sourceColumn: ERROR_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OUT_OF_STATE_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 96fb6d92-cc3c-4ee6-a4ef-b2238c54d0f0
+		summarizeBy: sum
+		sourceColumn: OUT_OF_STATE_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ONLINE_TRANSACTION_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: f579d074-51d8-4f02-8510-cf1eed5e10ea
+		summarizeBy: sum
+		sourceColumn: ONLINE_TRANSACTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LATE_NIGHT_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 7d0f677e-2f30-4527-b385-95d5dc0da5a2
+		summarizeBy: sum
+		sourceColumn: LATE_NIGHT_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HIGH_AMOUNT_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: a73ce62e-7282-49c7-b954-d60cd4cec08f
+		summarizeBy: sum
+		sourceColumn: HIGH_AMOUNT_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HIGH_RISK_MCC_FLAG
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 84162403-fae2-4a36-b3d3-e90af8a53de5
+		summarizeBy: sum
+		sourceColumn: HIGH_RISK_MCC_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USER_PROFILE_MATCHED_FLAG
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: fedabb63-dcf3-41d2-84c5-b73c0028a189
+		summarizeBy: sum
+		sourceColumn: USER_PROFILE_MATCHED_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AMOUNT_P95
+		dataType: double
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 6455cac0-6e15-463d-854f-203efb245161
+		summarizeBy: sum
+		sourceColumn: AMOUNT_P95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RISK_SCORE
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(3, 0)
+		lineageTag: 39c56113-d611-4f26-a1c0-95aeceb774d1
+		summarizeBy: sum
+		sourceColumn: RISK_SCORE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RISK_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(11)
+		lineageTag: ee19188c-eae1-4106-95bd-f1b0a0f548f9
+		summarizeBy: none
+		sourceColumn: RISK_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOUR_KEY = HOUR(FCT_TRANSACTIONS[TRANSACTION_TIMESTAMP])
+		dataType: int64
+		isHidden
+		lineageTag: 81c288a5-af65-4056-8648-de7410eae416
+		summarizeBy: none
+
+	partition FCT_TRANSACTIONS = m
+		mode: directQuery
+		source =
+				let
+				  Source = Snowflake.Databases("DARHOGG-NU52965.snowflakecomputing.com", "COMPUTE_WH", [Implementation = "2.0"]),
+				  #"Navigation 1" = Source{[Name = "BANKING_ANALYTICS", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "ANALYTICS", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "FCT_TRANSACTIONS", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

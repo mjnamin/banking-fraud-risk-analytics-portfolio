@@ -1,0 +1,27 @@
+name: banking_fraud_analytics
+version: 1.0.0
+config-version: 2
+require-dbt-version: [">=1.9.4", "<3.0.0"]
+
+profile: banking_fraud_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  banking_fraud_analytics:
+    +copy_grants: true
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  high_risk_mcc_codes: [7995, 6051, 6012, 4829, 4511, 4722, 7011, 7512, 5816, 5817, 5818, 7994, 5944, 5094, 5932, 5941, 5960, 5962, 5964, 5965, 5966, 5967, 5968, 5969, 7273, 7297, 7298, 5122, 5912, 5993, 5947, 5311, 5399, 5732, 5734, 5045]
+

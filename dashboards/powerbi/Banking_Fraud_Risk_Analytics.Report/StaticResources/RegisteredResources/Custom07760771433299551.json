@@ -1,0 +1,35 @@
+{
+  "name": "Banking Risk Portfolio",
+  "dataColors": [
+    "#087F8C",
+    "#D45E50",
+    "#BB8738",
+    "#4266A0",
+    "#7C679D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172C43",
+  "tableAccent": "#087F8C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#172C43"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#172C43"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#62758A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#172C43"
+    }
+  }
+}

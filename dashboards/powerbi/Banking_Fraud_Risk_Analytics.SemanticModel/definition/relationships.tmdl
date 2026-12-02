@@ -1,0 +1,24 @@
+relationship fab6f1ef-a7a7-4950-204d-c40e36619685
+	fromColumn: FCT_TRANSACTIONS.CHANNEL_KEY
+	toColumn: DIM_CHANNEL.CHANNEL_KEY
+
+relationship a5633804-9c91-3fc9-c605-94f42d35e8aa
+	fromColumn: FCT_TRANSACTIONS.DATE_KEY
+	toColumn: DIM_DATE.DATE_KEY
+
+relationship 0257c423-52f5-cb17-56f9-892bcffd18d6
+	fromColumn: FCT_TRANSACTIONS.MERCHANT_KEY
+	toColumn: DIM_MERCHANT.MERCHANT_KEY
+
+relationship 6d8bf494-fa8b-ce39-55fd-70b6024b75b6
+	fromColumn: FCT_TRANSACTIONS.USER_ID
+	toColumn: DIM_USER.USER_ID
+
+relationship bb3a19df-3a44-e620-3048-736829580574
+	fromColumn: AGG_TIME_PATTERNS.HOUR_KEY
+	toColumn: DIM_TIME.HOUR_KEY
+
+relationship 2f5710ae-9918-4e4a-829e-62fa11c30738
+	fromColumn: FCT_TRANSACTIONS.HOUR_KEY
+	toColumn: DIM_TIME.HOUR_KEY
+
